@@ -1,0 +1,35 @@
+
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Sunket PV",
+        "description": "Enter your PV Pro credentials and the serial number of your inverter.",
+        "data": {
+          "username": "Username",
+          "password": "Password",
+          "serial": "Inverter serial number"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate with PV Pro",
+        "description": "Enter your current PV Pro credentials. The inverter serial number will remain unchanged.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_input": "Please check your input.",
+      "invalid_auth": "The username or password is incorrect.",
+      "cannot_connect": "PV Pro is currently unavailable.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+        "already_configured": "This inverter is already configured.",
+        "reauth_successful": "Authentication was successful.",
+        "unique_id_mismatch": "The serial number does not match the configured inverter."
+}
+  }
+}

@@ -1,0 +1,35 @@
+
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sunket PV einrichten",
+        "description": "Bitte gib deine PV-Pro-Zugangsdaten und die Seriennummer deines Wechselrichters ein.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort",
+          "serial": "Wechselrichter-Seriennummer"
+        }
+      },
+      "reauth_confirm": {
+        "title": "PV Pro erneut anmelden",
+        "description": "Bitte gib deine aktuellen PV-Pro-Zugangsdaten ein. Die Seriennummer des Wechselrichters bleibt unverändert.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_input": "Bitte überprüfe deine Eingaben.",
+      "invalid_auth": "Benutzername oder Passwort sind falsch.",
+      "cannot_connect": "PV Pro ist momentan nicht erreichbar.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "abort": {
+        "already_configured": "Dieser Wechselrichter ist bereits eingerichtet.",
+        "reauth_successful": "Die Anmeldung war erfolgreich.",
+        "unique_id_mismatch": "Die Seriennummer stimmt nicht mit dem bereits eingerichteten Wechselrichter überein."
+}
+  }
+}

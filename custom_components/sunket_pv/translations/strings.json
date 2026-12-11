@@ -1,0 +1,35 @@
+
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Sunket PV",
+        "description": "Connect your Sunket inverter to Home Assistant through the PV Pro portal.",
+        "data": {
+          "username": "PV Pro username",
+          "password": "PV Pro password",
+          "serial": "Inverter serial number"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate with PV Pro",
+        "description": "Enter your current PV Pro credentials. The inverter serial number will remain unchanged.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_input": "Please enter a valid username, password, and inverter serial number.",
+      "invalid_auth": "Authentication was rejected by the PV Pro portal. Please check your credentials.",
+      "cannot_connect": "The PV Pro portal is currently unavailable.",
+      "unknown": "An unexpected error occurred. See the Home Assistant log for more information."
+    },
+    "abort": {
+      "already_configured": "This inverter is already configured.",
+      "reauth_successful": "Authentication was successful.",
+      "unique_id_mismatch": "The serial number does not match the configured inverter."
+    }
+  }
+}
