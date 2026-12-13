@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.1] - 2026-12-13
+
+### Maintenance
+- Prepare for official HACS default repository submission.
+- Pass HACS and Hassfest validation.
+
 ## [0.1.0] - Initial release
 
 ### Features
