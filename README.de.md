@@ -3,6 +3,8 @@
 
 Eine unabhängige Home-Assistant-Integration für Sunket-Hybridwechselrichter über das PV-Pro-Cloudportal.
 
+* Getestet mit Home Assistant Core 2026.12.2
+
 ## Funktionen
 
 - Aktuelle Wechselrichterdaten über die PV-Pro-Cloud-API

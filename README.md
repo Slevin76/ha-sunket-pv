@@ -1,6 +1,8 @@
 [English](README.md) | [Deutsch](README.de.md)
 # Sunket PV – Home Assistant Integration
 
+* Tested with Home Assistant Core 2026.12.2
+
 An unofficial Home Assistant integration for Sunket hybrid solar inverters using the PV Pro cloud portal.
 
 ## Features
