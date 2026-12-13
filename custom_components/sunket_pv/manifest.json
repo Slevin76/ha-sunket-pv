@@ -5,8 +5,8 @@
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/Slevin76/ha-sunket-pv",
-  "issue_tracker": "https://github.com/Slevin76/ha-sunket-pv/issues",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Slevin76/ha-sunket-pv/issues",
   "requirements": [],
   "version": "0.1.0"
 }
