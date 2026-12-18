@@ -12,6 +12,7 @@ from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers import selector
 
 from .api import (
     SunketApi,
@@ -120,9 +121,8 @@ class SunketPVConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     str,
                     vol.Length(min=1),
                 ),
-                vol.Required(CONF_PASSWORD): vol.All(
-                    str,
-                    vol.Length(min=1),
+                vol.Required(CONF_PASSWORD): selector.TextSelector(
+                    selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
                 ),
                 vol.Required(CONF_SERIAL): vol.All(
                     str,
@@ -206,9 +206,8 @@ class SunketPVConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     str,
                     vol.Length(min=1),
                 ),
-                vol.Required(CONF_PASSWORD): vol.All(
-                    str,
-                    vol.Length(min=1),
+                vol.Required(CONF_PASSWORD): selector.TextSelector(
+                    selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
                 ),
             }
         )
