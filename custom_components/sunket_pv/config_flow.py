@@ -30,7 +30,7 @@ CONF_SERIAL = "serial"
 class SunketPVConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle the Sunket PV configuration flow."""
 
-    VERSION = 1
+    VERSION = 2
 
     async def _validate_credentials(
         self,
