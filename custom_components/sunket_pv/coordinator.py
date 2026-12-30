@@ -10,7 +10,6 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
-    UpdateFailedUnreachable,
 )
 
 from .api import (
@@ -68,7 +67,7 @@ class SunketDataUpdateCoordinator(DataUpdateCoordinator):
         except SunketConnectionError as err:
             self.api_status = "Server nicht erreichbar"
 
-            raise UpdateFailedUnreachable(
+            raise UpdateFailed(
                 "PV Pro server is not reachable."
             ) from err
 
