@@ -151,3 +151,33 @@ async def test_migration_does_not_touch_other_platform_entities(
     assert await async_migrate_entry(hass, config_entry) is True
 
     assert registry.async_get(foreign.entity_id).unique_id == "sunket_pv_power"
+
+@pytest.mark.asyncio
+async def test_migration_keeps_two_inverters_separate(hass, config_entry):
+    """Entities belonging to separate inverter entries get distinct IDs."""
+    registry = er.async_get(hass)
+    first = _add_entity(registry, config_entry, "sunket_pv_power")
+
+    second_entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={
+            "serial": "SN654321",
+            "username": "other-user",
+            "password": "other-password",
+        },
+        version=1,
+    )
+    second_entry.add_to_hass(hass)
+    second = _add_entity(registry, second_entry, "sunket_pv_power_backup")
+
+    assert await async_migrate_entry(hass, config_entry) is True
+    assert await async_migrate_entry(hass, second_entry) is True
+
+    assert registry.async_get(first.entity_id).unique_id == (
+        "sunket_pv_SN123456_power"
+    )
+    assert registry.async_get(second.entity_id).unique_id == (
+        "sunket_pv_SN654321_power_backup"
+    )
+    assert first.entity_id != second.entity_id
+
