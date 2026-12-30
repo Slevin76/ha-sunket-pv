@@ -101,17 +101,85 @@ async def async_migrate_entry(
     old_prefix = f"{DOMAIN}_"
     new_prefix = f"{DOMAIN}_{serial}_"
 
-    def migrate_entity(entity_entry):
-        """Add the inverter serial number to an existing unique ID."""
+    entity_registry = er.async_get(hass)
+    entity_entries = er.async_entries_for_config_entry(
+        entity_registry,
+        entry.entry_id,
+    )
 
-        if not entity_entry.unique_id.startswith(old_prefix):
-            return None
+    # Build and validate the complete migration plan before changing anything.
+    migration_plan: list[tuple[str, str, str]] = []
+    planned_targets: set[tuple[str, str, str]] = set()
 
-        suffix = entity_entry.unique_id[len(old_prefix):]
+    for entity_entry in entity_entries:
+        if entity_entry.platform != DOMAIN:
+            continue
+
+        old_unique_id = entity_entry.unique_id
+        if not old_unique_id.startswith(old_prefix):
+            continue
+
+        suffix = old_unique_id[len(old_prefix):]
         if suffix.startswith(f"{serial}_"):
-            return None
+            continue
 
-        return {"new_unique_id": f"{new_prefix}{suffix}"}
+        new_unique_id = f"{new_prefix}{suffix}"
+        target_key = (
+            entity_entry.domain,
+            entity_entry.platform,
+            new_unique_id,
+        )
 
-    er.async_migrate_entries(hass, entry.entry_id, migrate_entity)
+        if target_key in planned_targets:
+            raise ValueError(
+                "Cannot migrate Sunket PV entity unique IDs: "
+                f"multiple entities would use {new_unique_id!r}"
+            )
+
+        existing_entity_id = entity_registry.async_get_entity_id(
+            entity_entry.domain,
+            entity_entry.platform,
+            new_unique_id,
+        )
+        if (
+            existing_entity_id is not None
+            and existing_entity_id != entity_entry.entity_id
+        ):
+            raise ValueError(
+                "Cannot migrate Sunket PV entity unique IDs: "
+                f"{new_unique_id!r} is already used by "
+                f"{existing_entity_id!r}"
+            )
+
+        planned_targets.add(target_key)
+        migration_plan.append(
+            (
+                entity_entry.entity_id,
+                old_unique_id,
+                new_unique_id,
+            )
+        )
+
+    # Apply only after every target has passed the preflight checks.
+    migrated_entities: list[tuple[str, str]] = []
+    try:
+        for entity_id, old_unique_id, new_unique_id in migration_plan:
+            entity_registry.async_update_entity(
+                entity_id,
+                new_unique_id=new_unique_id,
+            )
+            migrated_entities.append((entity_id, old_unique_id))
+    except Exception:
+        # Best-effort rollback if an unexpected error occurs during application.
+        for entity_id, old_unique_id in reversed(migrated_entities):
+            try:
+                entity_registry.async_update_entity(
+                    entity_id,
+                    new_unique_id=old_unique_id,
+                )
+            except Exception:
+                # Preserve the original migration exception.
+                pass
+        raise
+
     return True
