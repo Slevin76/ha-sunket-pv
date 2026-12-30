@@ -55,7 +55,7 @@ SENSORS = (
         "pv.etoday", "PV Energie heute",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "pv.etotal", "PV Gesamtenergie",
@@ -103,13 +103,13 @@ SENSORS = (
         "grid.etodayFrom", "Netzbezug heute",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "grid.etodayTo", "Netzeinspeisung heute",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "home.totalPower", "Hausleistung",
@@ -121,7 +121,7 @@ SENSORS = (
         "home.dailyUsed", "Hausverbrauch heute",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
 
     # Battery energy counters
@@ -129,37 +129,37 @@ SENSORS = (
         "battery.etodayChg", "Batterie heute geladen",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "battery.etodayDischg", "Batterie heute entladen",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "battery.emonthChg", "Batterie diesen Monat geladen",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "battery.emonthDischg", "Batterie diesen Monat entladen",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "battery.eyearChg", "Batterie dieses Jahr geladen",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "battery.eyearDischg", "Batterie dieses Jahr entladen",
         UnitOfEnergy.KILO_WATT_HOUR,
         SensorDeviceClass.ENERGY,
-        SensorStateClass.TOTAL,
+        SensorStateClass.TOTAL_INCREASING,
     ),
     SunketSensorDescription(
         "battery.etotalChg", "Batterie insgesamt geladen",
@@ -327,7 +327,7 @@ class SunketSensor(CoordinatorEntity, SensorEntity):
         self._description = description
 
         self._attr_unique_id = (
-            f"{DOMAIN}_{description.key.replace('.', '_')}"
+            f"{DOMAIN}_{self.coordinator.serial}_{description.key.replace('.', '_')}"
         )
 
     @property
@@ -400,7 +400,7 @@ class SunketApiStatusSensor(CoordinatorEntity, SensorEntity):
 
         super().__init__(coordinator)
 
-        self._attr_unique_id = f"{DOMAIN}_api_status"
+        self._attr_unique_id = f"{DOMAIN}_{self.coordinator.serial}_api_status"
 
     @property
     def device_info(self) -> DeviceInfo:
