@@ -124,7 +124,7 @@ class SunketDataUpdateCoordinator(DataUpdateCoordinator):
             ):
                 self.api_status = "Server nicht erreichbar"
 
-                raise UpdateFailedUnreachable(
+                raise UpdateFailed(
                     "All Sunket data areas are unavailable."
                 )
 
