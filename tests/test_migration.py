@@ -152,6 +152,7 @@ async def test_migration_does_not_touch_other_platform_entities(
 
     assert registry.async_get(foreign.entity_id).unique_id == "sunket_pv_power"
 
+
 @pytest.mark.asyncio
 async def test_migration_keeps_two_inverters_separate(hass, config_entry):
     """Entities belonging to separate inverter entries get distinct IDs."""
