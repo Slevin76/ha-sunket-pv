@@ -1,7 +1,5 @@
 """Tests for Sunket PV config-entry migrations."""
 
-from unittest.mock import Mock
-
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
