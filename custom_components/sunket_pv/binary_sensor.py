@@ -23,7 +23,7 @@ class SunketApiConnectionSensor(CoordinatorEntity, BinarySensorEntity):
         """Initialize the API connection sensor."""
 
         super().__init__(coordinator)
-        self._attr_unique_id = f"{DOMAIN}_api_connection"
+        self._attr_unique_id = f"{DOMAIN}_{coordinator.serial}_api_connection"
 
     @property
     def device_info(self) -> DeviceInfo:
@@ -64,7 +64,7 @@ class SunketFlowBinarySensor(CoordinatorEntity, BinarySensorEntity):
         self._key = key
         self._attr_name = name
         self._attr_icon = icon
-        self._attr_unique_id = f"{DOMAIN}_flow_{key}"
+        self._attr_unique_id = f"{DOMAIN}_{coordinator.serial}_flow_{key}"
 
     @property
     def device_info(self) -> DeviceInfo:
